@@ -6,6 +6,10 @@
 
 A tiny Python entry that writes one late-night bank text from a bank account to its owner after an impulse purchase to `/output/entry.txt`.
 
+## What it writes
+
+At 2:07 a.m. the bank sees a $31.00 tip on a $23.40 pad thai order and quietly lowers the daily limit to $30 until breakfast.
+
 ## Run it
 
 ```sh

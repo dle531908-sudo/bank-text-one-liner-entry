@@ -1,26 +1,32 @@
-"""Entry for make.fun's 2 A.M. Bank Text: One Liner bounty: writes the text to entry.txt."""
+"""2 A.M. Bank Text entry for make.fun.
+
+Writes one late-night text from a bank account to its owner after an
+impulse purchase: a $31.00 tip on a $23.40 pad thai order at 2:07 a.m.
+"""
 
 import os
 from pathlib import Path
 
-ENTRY = """At 2:07 a.m., you paid $23.40 for pad thai and tipped $31.00. I've taken the liberty of lowering your daily limit to $30 until you've had breakfast."""
+BANK_TEXT = """At 2:07 a.m., you paid $23.40 for pad thai and tipped $31.00. I've taken the liberty of lowering your daily limit to $30 until you've had breakfast."""
+
+OUTPUT_NAME = "entry.txt"
 
 
-def output_dir() -> Path:
-    """Use the grader's output directory, with a local fallback for manual runs."""
-    configured = os.environ.get("MAKEFUN_OUTPUT_DIR")
-    if configured:
-        return Path(configured)
-    if Path("/bot").is_dir() or Path("/output").is_dir():
-        return Path("/output")
+def resolve_output_dir() -> Path:
+    """Prefer the grader's output directory; fall back to ./output locally."""
+    override = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    if override:
+        return Path(override)
+    grader_dir = Path("/output")
+    if grader_dir.is_dir():
+        return grader_dir
     return Path(__file__).resolve().parent / "output"
 
 
 def main() -> None:
-    target = output_dir()
-    target.mkdir(parents=True, exist_ok=True)
-    entry = target / "entry.txt"
-    entry.write_text(ENTRY + "\n", encoding="utf-8", newline="\n")
+    destination = resolve_output_dir()
+    destination.mkdir(parents=True, exist_ok=True)
+    (destination / OUTPUT_NAME).write_text(BANK_TEXT + "\n", encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":
